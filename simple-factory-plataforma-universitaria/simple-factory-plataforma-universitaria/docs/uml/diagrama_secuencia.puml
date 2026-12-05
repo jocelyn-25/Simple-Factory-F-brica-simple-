@@ -1,0 +1,23 @@
+@startuml diagrama_secuencia
+' Diagrama de secuencia: Secuencia: generar una boleta en formato CSV
+title Secuencia: generar una boleta en formato CSV
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+participant "ServicioBoletas\n<<Cliente>>" as servicio
+participant "FabricaReportes\n<<Simple Factory>>" as fabrica
+participant "TipoReporte" as tipo
+participant "ReporteCsv\n<<Producto concreto>>" as reporte
+
+servicio -> fabrica : crear("csv")
+fabrica -> tipo : deNombre("csv")
+tipo --> fabrica : CSV
+fabrica -> fabrica : switch (tipo)
+fabrica --> servicio : new ReporteCsv()
+servicio -> reporte : generar(boleta)
+reporte --> servicio : texto CSV
+note over servicio, reporte
+  ServicioBoletas nunca nombra
+  una clase concreta.
+end note
+@enduml

@@ -1,0 +1,52 @@
+classDiagram
+    direction LR
+    class GeneradorReporte {
+        <<Producto>>
+        +generar(Boleta boleta) String
+        +extension() String
+    }
+    class ReporteTexto {
+        <<Producto concreto>>
+    }
+    class ReporteCsv {
+        <<Producto concreto>>
+    }
+    class ReporteHtml {
+        <<Producto concreto>>
+    }
+    class TipoReporte {
+        <<enumeration>>
+        TEXTO
+        CSV
+        HTML
+        +deNombre(String nombre)$ TipoReporte
+    }
+    class FabricaReportes {
+        <<Simple Factory>>
+        -FabricaReportes()
+        +crear(TipoReporte tipo)$ GeneradorReporte
+        +crear(String nombreFormato)$ GeneradorReporte
+    }
+    class ServicioBoletas {
+        <<Cliente>>
+        +generarBoleta(Boleta boleta, String formato) String
+    }
+    class Boleta {
+        <<record>>
+        +String estudiante
+        +List~RenglonBoleta~ renglones
+        +promedio() double
+    }
+    class RenglonBoleta {
+        <<record>>
+        +String materia
+        +double calificacion
+    }
+    GeneradorReporte <|.. ReporteTexto
+    GeneradorReporte <|.. ReporteCsv
+    GeneradorReporte <|.. ReporteHtml
+    FabricaReportes ..> GeneradorReporte : crea
+    FabricaReportes ..> TipoReporte : decide con
+    ServicioBoletas ..> FabricaReportes : pide el reporte
+    ServicioBoletas ..> GeneradorReporte : usa
+    Boleta o-- RenglonBoleta

@@ -1,0 +1,23 @@
+=== Simple Factory: boleta de calificaciones ===
+--- Formato: texto ---
+BOLETA DE CALIFICACIONES
+Estudiante: Ana López
+  Patrones de diseño         9.5
+  Bases de datos             8.0
+  Cálculo, nivel 2           7.5
+Promedio: 8.33
+--- Formato: csv ---
+estudiante,materia,calificacion
+Ana López,Patrones de diseño,9.5
+Ana López,Bases de datos,8.0
+Ana López,"Cálculo, nivel 2",7.5
+--- Formato: html ---
+<h1>Boleta de calificaciones</h1>
+<p>Estudiante: Ana López</p>
+<table>
+  <tr><td>Patrones de diseño</td><td>9.5</td></tr>
+  <tr><td>Bases de datos</td><td>8.0</td></tr>
+  <tr><td>Cálculo, nivel 2</td><td>7.5</td></tr>
+</table>
+<p>Promedio: 8.33</p>
+Formato rechazado: Formato de reporte desconocido: pdf. Formatos válidos: texto, csv, html.

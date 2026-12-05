@@ -1,0 +1,60 @@
+@startuml diagrama_clases
+' Diagrama de clases: Simple Factory - Reportes de la boleta de calificaciones
+title Simple Factory - Reportes de la boleta de calificaciones
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+left to right direction
+
+interface GeneradorReporte <<Producto>> {
+  + generar(boleta : Boleta) : String
+  + extension() : String
+}
+
+class ReporteTexto <<Producto concreto>>
+
+class ReporteCsv <<Producto concreto>>
+
+class ReporteHtml <<Producto concreto>>
+
+enum TipoReporte {
+  TEXTO
+  CSV
+  HTML
+  + {static} deNombre(nombre : String) : TipoReporte
+}
+
+class FabricaReportes <<Simple Factory>> {
+  - FabricaReportes()
+  + {static} crear(tipo : TipoReporte) : GeneradorReporte
+  + {static} crear(nombreFormato : String) : GeneradorReporte
+}
+
+class ServicioBoletas <<Cliente>> {
+  + generarBoleta(boleta : Boleta, formato : String) : String
+}
+
+class Boleta <<record>> {
+  + estudiante : String
+  + renglones : List<RenglonBoleta>
+  + promedio() : double
+}
+
+class RenglonBoleta <<record>> {
+  + materia : String
+  + calificacion : double
+}
+
+ReporteTexto ..|> GeneradorReporte
+ReporteCsv ..|> GeneradorReporte
+ReporteHtml ..|> GeneradorReporte
+FabricaReportes ..> GeneradorReporte : crea
+FabricaReportes ..> TipoReporte : decide con
+ServicioBoletas ..> FabricaReportes : pide el reporte
+ServicioBoletas ..> GeneradorReporte : usa
+Boleta o-- RenglonBoleta
+
+note right of FabricaReportes
+  Concentra el switch en un solo lugar.
+  El cliente solo conoce la interfaz.
+end note
+@enduml

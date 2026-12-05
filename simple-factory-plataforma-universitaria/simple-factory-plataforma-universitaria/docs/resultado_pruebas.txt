@@ -1,0 +1,21 @@
+
+Suite: Diseño de la fábrica simple
+  [OK]    La fábrica es una clase de utilidad: constructor privado y solo métodos estáticos
+  [OK]    Los métodos crear devuelven la interfaz, no una clase concreta
+  [OK]    Cada valor del enumerado produce un reporte distinto (cubre todos los tipos)
+  [OK]    El cliente no menciona ninguna clase de reporte concreta
+  [OK]    El error de formato desconocido lista los formatos válidos
+
+Suite: Simple Factory
+  [OK]    La fábrica crea el producto correcto para cada tipo
+  [OK]    Acepta el nombre del formato sin importar mayúsculas ni espacios
+  [OK]    Rechaza formatos desconocidos y valores nulos
+  [OK]    El reporte de texto incluye estudiante, materias y promedio
+  [OK]    El reporte CSV tiene encabezado y una fila por materia
+  [OK]    El CSV encierra entre comillas los textos con comas
+  [OK]    El reporte HTML escapa etiquetas para evitar inyección
+  [OK]    Cada formato informa su extensión
+  [OK]    El servicio genera boletas sin conocer clases concretas
+  [OK]    El promedio de una boleta vacía es 0
+
+Resultado: 15 pruebas, 15 exitosas, 0 fallidas.

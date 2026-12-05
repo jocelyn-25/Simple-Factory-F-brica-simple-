@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant servicio as ServicioBoletas <<Cliente>>
+    participant fabrica as FabricaReportes <<Simple Factory>>
+    participant tipo as TipoReporte
+    participant reporte as ReporteCsv <<Producto concreto>>
+    servicio->>fabrica: crear("csv")
+    fabrica->>tipo: deNombre("csv")
+    tipo-->>fabrica: CSV
+    fabrica->>fabrica: switch (tipo)
+    fabrica-->>servicio: new ReporteCsv()
+    servicio->>reporte: generar(boleta)
+    reporte-->>servicio: texto CSV
+    Note over servicio,reporte: ServicioBoletas nunca nombra<br/>una clase concreta.
